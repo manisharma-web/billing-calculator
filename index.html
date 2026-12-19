@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Shop & Parlour Billing Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <!-- LEFT SIDE: COMPLETE BILLING & INVOICE SYSTEM -->
+        <div class="billing-card">
+            <!-- Shop / Parlour Header -->
+            <div class="shop-header">
+                <input type="text" id="shopName" class="shop-title-input" value="RAJWADA STUDIO & GENERAL STORE" title="Click karke apni shop ka naam badlein">
+                <input type="text" id="shopAddress" class="shop-sub-input" value="Main Market, Baran (Raj.) | Mob: +91 98765 43210">
+            </div>
+
+            <!-- Customer & Invoice Details -->
+            <div class="invoice-meta">
+                <div>
+                    <label>Customer Name:</label>
+                    <input type="text" id="customerName" placeholder="Customer ka naam likhein...">
+                </div>
+                <div>
+                    <label>Date:</label>
+                    <input type="date" id="billDate">
+                </div>
+            </div>
+
+            <!-- Item Entry Form -->
+            <form id="calcForm" class="input-group no-print">
+                <input type="text" id="itemName" placeholder="Saman / Service ka naam" required>
+                <input type="number" id="itemPrice" placeholder="1 Ki Price (₹)" min="0.01" step="any" required>
+                <input type="number" id="itemQty" placeholder="Qty" min="1" step="any" required>
+                <button type="submit" class="btn-add">+ Add</button>
+            </form>
+
+            <!-- Bill Table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Saman / Service</th>
+                            <th>Rate (₹)</th>
+                            <th>Qty</th>
+                            <th>Total (₹)</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Discount & GST Inputs -->
+            <div class="tax-discount-row no-print">
+                <div>
+                    <label>Discount (%)</label>
+                    <input type="number" id="discountInput" value="0" min="0" max="100" step="any">
+                </div>
+                <div>
+                    <label>GST (%)</label>
+                    <input type="number" id="gstInput" value="0" min="0" max="100" step="any">
+                </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="summary-box">
+                <div class="summary-line">
+                    <span>Subtotal (<span id="totalItems">0</span> items):</span>
+                    <span>₹ <span id="subTotal">0.00</span></span>
+                </div>
+                <div class="summary-line discount-text">
+                    <span>Discount (<span id="discShow">0</span>%):</span>
+                    <span>- ₹ <span id="discountAmount">0.00</span></span>
+                </div>
+                <div class="summary-line gst-text">
+                    <span>GST (<span id="gstShow">0</span>%):</span>
+                    <span>+ ₹ <span id="gstAmount">0.00</span></span>
+                </div>
+                <hr>
+                <div class="summary-line grand-total">
+                    <span>Final Grand Total:</span>
+                    <strong>₹ <span id="grandTotal">0.00</span></strong>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons no-print">
+                <button type="button" id="whatsappBtn" class="btn-wa">📲 WhatsApp Bill</button>
+                <button type="button" id="printBtn" class="btn-print">🖨️ Print / PDF</button>
+                <button type="button" id="clearAllBtn" class="btn-clear">🔄 New Bill</button>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: SIMPLE MATH CALCULATOR -->
+        <div class="math-card no-print">
+            <h2>🧮 Quick Calculator</h2>
+            <input type="text" id="mathDisplay" readonly placeholder="0">
+            <div class="keypad">
+                <button class="key clear" onclick="clearMath()">C</button>
+                <button class="key op" onclick="appendMath('/')">÷</button>
+                <button class="key op" onclick="appendMath('*')">×</button>
+                <button class="key op" onclick="backspaceMath()">⌫</button>
+
+                <button class="key" onclick="appendMath('7')">7</button>
+                <button class="key" onclick="appendMath('8')">8</button>
+                <button class="key" onclick="appendMath('9')">9</button>
+                <button class="key op" onclick="appendMath('-')">−</button>
+
+                <button class="key" onclick="appendMath('4')">4</button>
+                <button class="key" onclick="appendMath('5')">5</button>
+                <button class="key" onclick="appendMath('6')">6</button>
+                <button class="key op" onclick="appendMath('+')">+</button>
+
+                <button class="key" onclick="appendMath('1')">1</button>
+                <button class="key" onclick="appendMath('2')">2</button>
+                <button class="key" onclick="appendMath('3')">3</button>
+                <button class="key equal" onclick="calculateMath()">=</button>
+
+                <button class="key zero" onclick="appendMath('0')">0</button>
+                <button class="key" onclick="appendMath('.')">.</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
